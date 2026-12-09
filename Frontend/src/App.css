@@ -1,0 +1,519 @@
+
+/* ===========================
+   GLOBAL STYLES
+=========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: #f5f7ff;
+    color: #202943;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* ===========================
+   MAIN APP
+=========================== */
+
+.app {
+    width: min(100% - 36px, 900px);
+    margin: 0 auto;
+    padding: 55px 0 75px;
+}
+
+.app-header {
+    margin-bottom: 35px;
+}
+
+.app-header h1 {
+    margin: 0;
+    color: #18213b;
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+}
+
+.app-header p {
+    margin: 10px 0 0;
+    color: #8790a7;
+    font-size: 1rem;
+}
+
+/* ===========================
+   FORM CARD
+=========================== */
+
+.task-form,
+.task-item {
+    border: 1px solid #e9ecf5;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 5px 25px rgba(35, 48, 85, 0.045);
+}
+
+.task-form {
+    display: grid;
+    gap: 15px;
+    padding: 26px;
+    margin-bottom: 28px;
+}
+
+.task-form h2 {
+    margin: 0 0 5px;
+    font-size: 1.25rem;
+    font-weight: 750;
+    color: #202943;
+}
+
+/* ===========================
+   INPUT FIELDS
+=========================== */
+
+.task-form input,
+.task-form textarea,
+.task-form select,
+.search-bar {
+    width: 100%;
+    border: 1px solid #e1e5ef;
+    border-radius: 11px;
+    background: #fafbff;
+    padding: 13px 15px;
+    color: #202943;
+    font-size: 0.94rem;
+    transition: all 0.2s ease;
+}
+
+.task-form input::placeholder,
+.task-form textarea::placeholder,
+.search-bar::placeholder {
+    color: #a5adbf;
+}
+
+.task-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus,
+.search-bar:focus {
+    outline: none;
+    border-color: #7775f5;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(119, 117, 245, 0.12);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.form-actions,
+.task-actions,
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-actions button,
+.task-actions button,
+.detail-actions button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #6967ef, #8583ff);
+    color: white;
+    font-weight: 650;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 12px rgba(105, 103, 239, 0.16);
+}
+
+.form-actions button:hover,
+.task-actions button:hover,
+.detail-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(105, 103, 239, 0.22);
+}
+
+.form-actions .secondary-button,
+.detail-actions .secondary-button {
+    background: #eef0f8;
+    color: #46516b;
+    box-shadow: none;
+}
+
+.form-actions .secondary-button:hover,
+.detail-actions .secondary-button:hover {
+    background: #e2e6f3;
+}
+
+.task-actions .delete-button,
+.detail-actions .delete-button {
+    background: #fff0f0;
+    color: #df5353;
+    box-shadow: none;
+}
+
+.task-actions .delete-button:hover,
+.detail-actions .delete-button:hover {
+    background: #ffe1e1;
+}
+
+/* ===========================
+   SEARCH
+=========================== */
+
+.search-bar {
+    margin-bottom: 17px;
+    background: #ffffff;
+    padding: 14px 17px;
+}
+
+/* ===========================
+   FILTER BUTTONS
+=========================== */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.filter-bar button {
+    border: 1px solid #e4e7f0;
+    border-radius: 999px;
+    padding: 9px 18px;
+    background: #fff;
+    color: #778198;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.filter-bar button.active {
+    background: #716ff2;
+    border-color: #716ff2;
+    color: white;
+    box-shadow: 0 4px 12px rgba(113, 111, 242, 0.2);
+}
+
+.filter-bar button:hover:not(.active) {
+    background: #f0f0ff;
+    border-color: #aaa8f8;
+    color: #6563e7;
+}
+
+/* ===========================
+   TASK SUMMARY
+=========================== */
+
+.task-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0 0 18px;
+    color: #8a93a9;
+    font-size: 0.9rem;
+}
+
+.task-summary p {
+    margin: 0;
+}
+
+/* ===========================
+   TASK LIST
+=========================== */
+
+.task-list {
+    display: grid;
+    gap: 14px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px;
+    transition: all 0.25s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-3px);
+    border-color: #d9d9ff;
+    box-shadow: 0 10px 28px rgba(35, 48, 85, 0.08);
+}
+
+.task-item.completed {
+    background: #fcfcff;
+}
+
+.task-item.completed h3 {
+    color: #a1a8b8;
+    text-decoration: line-through;
+}
+
+/* ===========================
+   TASK CONTENT
+=========================== */
+
+.task-open {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.task-open:focus-visible {
+    outline: 3px solid rgba(119, 117, 245, 0.35);
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+.task-detail h3 {
+    margin: 0 0 9px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #26314d;
+}
+
+.task-description {
+    margin: 0 0 12px;
+    color: #929bb0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===========================
+   PRIORITY & STATUS
+=========================== */
+
+.priority,
+.task-status,
+.detail-status {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border-radius: 999px;
+    padding: 6px 11px;
+    background: #eff1f7;
+    color: #68738a;
+    font-size: 0.75rem;
+    font-weight: 750;
+    text-transform: capitalize;
+}
+
+.priority.high {
+    background: #fff0f0;
+    color: #e05252;
+}
+
+.priority.medium {
+    background: #fff5df;
+    color: #b78319;
+}
+
+.priority.low {
+    background: #e9f8ef;
+    color: #319363;
+}
+
+.task-status {
+    margin-left: 7px;
+    background: #f0efff;
+    color: #716fe1;
+}
+
+.task-due-date {
+    margin: 12px 0 0;
+    color: #929bb0;
+    font-size: 0.83rem;
+}
+
+/* ===========================
+   EMPTY / ERROR STATES
+=========================== */
+
+.empty,
+.status-message {
+    padding: 35px 20px;
+    border: 1px dashed #dfe3ef;
+    border-radius: 16px;
+    color: #929bb0;
+    text-align: center;
+    background: #fff;
+}
+
+.error-message {
+    color: #bd3730;
+}
+
+/* ===========================
+   TASK DETAIL SCREEN
+=========================== */
+
+.task-detail-screen {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    overflow-y: auto;
+    background: #f7f8ff;
+    padding: 28px clamp(20px, 7vw, 96px) 60px;
+}
+
+.task-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+.back-button {
+    border: none;
+    padding: 10px 0;
+    background: transparent;
+    color: #716ff2;
+    font-weight: 750;
+}
+
+.back-button:hover {
+    transform: translateX(-4px);
+}
+
+.back-button span {
+    margin-right: 5px;
+}
+
+.detail-status.is-complete {
+    background: #e9f8ef;
+    color: #319363;
+}
+
+/* ===========================
+   DETAIL CONTENT
+=========================== */
+
+.task-detail-content {
+    width: min(100%, 760px);
+    margin: clamp(55px, 12vh, 120px) auto 0;
+    padding: 35px;
+    border: 1px solid #e9ecf5;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(35, 48, 85, 0.05);
+}
+
+.task-detail-content > h2 {
+    margin: 20px 0 30px;
+    color: #202943;
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.detail-meta {
+    display: grid;
+    gap: 9px;
+    border-top: 1px solid #edf0f6;
+    border-bottom: 1px solid #edf0f6;
+    padding: 20px 0;
+}
+
+.detail-meta span,
+.detail-description p {
+    color: #8993a9;
+}
+
+.detail-description {
+    margin: 30px 0 34px;
+}
+
+.detail-description h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    color: #26314d;
+}
+
+.detail-description p {
+    margin: 0;
+    line-height: 1.85;
+    white-space: pre-wrap;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+@media (max-width: 620px) {
+    .app {
+        padding-top: 32px;
+    }
+
+    .app-header {
+        margin-bottom: 25px;
+    }
+
+    .task-form {
+        padding: 19px;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .task-actions button {
+        flex: 1;
+    }
+
+    .task-summary {
+        gap: 12px;
+        font-size: 0.82rem;
+    }
+
+    .filter-bar {
+        gap: 7px;
+    }
+
+    .filter-bar button {
+        padding: 8px 13px;
+    }
+
+    .task-detail-screen {
+        padding: 18px 16px 40px;
+    }
+
+    .task-detail-content {
+        margin-top: 55px;
+        padding: 23px;
+    }
+}
